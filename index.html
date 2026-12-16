@@ -1,22 +1,89 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>voila-Bin</title>
-    <link rel="shortcut icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlC6aC8WGiVeHFeMifR8J2-HTLOEjmQZlkTOcsa--jgg&s=10" type="image/x-icon">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voila_Bin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.4 system-ui,sans-serif;background:#f3f4f8;color:#222;padding-bottom:70px}
+header{background:#4f46e5;color:#fff;padding:16px;text-align:center}
+main{max-width:600px;margin:0 auto;padding:16px}
+form{display:flex;gap:8px;margin-bottom:16px}
+input{flex:1;padding:10px;border:1px solid #ccc;border-radius:6px;font:inherit}
+button{padding:8px 12px;border:0;border-radius:6px;background:#4f46e5;color:#fff;font:inherit;cursor:pointer}
+ul{list-style:none}
+li{display:flex;align-items:center;gap:8px;background:#fff;padding:10px;margin-bottom:8px;border-radius:6px;box-shadow:0 1px 2px #0002}
+li span{flex:1;word-break:break-word}
+li button{background:none;padding:4px;font-size:18px}
+.empty{text-align:center;color:#888;padding:20px}
+section[hidden]{display:none}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #ddd}
+nav button{flex:1;padding:16px;border-radius:0;background:none;color:#555}
+nav button.on{color:#4f46e5;font-weight:700;border-top:3px solid #4f46e5}
+</style>
 </head>
 <body>
-    <nav>
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlC6aC8WGiVeHFeMifR8J2-HTLOEjmQZlkTOcsa--jgg&s=10" width="20" alt="">
-        <span>Voila-bin</span>
-    </nav>
-    <hr>
-    <main>
-        <center style=" padding: 50px; font-size: xx-large;">
-            <code style="color:red">Clear</code> - 
-            <code style="color:blue">Recover</code> -
-            <code style="color:green">Restore</code>
-        </center>
-    </main>
+<header><h1>Voila_Bin</h1></header>
+<main>
+  <section id="tasks">
+    <form id="f">
+      <input id="t" placeholder="Add a task…" required maxlength="200" autocomplete="off">
+      <button>Add</button>
+    </form>
+    <ul id="tl"></ul>
+  </section>
+  <section id="trash" hidden>
+    <ul id="bl"></ul>
+  </section>
+</main>
+<nav>
+  <button id="b1" class="on" data-v="tasks">📝 Tasks</button>
+  <button id="b2" data-v="trash">🗑️ Trash (<span id="c">0</span>)</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+let d=JSON.parse(localStorage.getItem("voila")||'{"t":[],"b":[]}'),n=Date.now(),ed=null;
+const save=()=>{localStorage.setItem("voila",JSON.stringify(d));render()};
+function row(x,trash){
+  const li=document.createElement("li");li.dataset.id=x.id;
+  if(!trash&&ed===x.id){
+    li.innerHTML='<input value="">'+'<button data-a="save">💾</button><button data-a="cancel">✖️</button>';
+    li.firstChild.value=x.text;
+  }else{
+    const s=document.createElement("span");s.textContent=x.text;li.append(s);
+    li.insertAdjacentHTML("beforeend",trash
+      ?'<button data-a="restore" title="Restore">♻️</button><button data-a="remove" title="Remove">❌</button>'
+      :'<button data-a="edit" title="Edit">✏️</button><button data-a="del" title="Delete">🗑️</button>');
+  }
+  return li;
+}
+function render(){
+  const f=(el,a,t,m)=>{el.replaceChildren(...(a.length?a.map(x=>row(x,t)):[Object.assign(document.createElement("p"),{className:"empty",textContent:m})]))};
+  f($("tl"),d.t,0,"No tasks yet.");
+  f($("bl"),d.b,1,"Trash is empty.");
+  $("c").textContent=d.b.length;
+}
+$("f").onsubmit=e=>{e.preventDefault();const v=$("t").value.trim();if(v){d.t.push({id:n++,text:v});$("t").value="";save()}};
+document.addEventListener("click",e=>{
+  const a=e.target.dataset.a,li=e.target.closest("li");
+  if(e.target.dataset.v){
+    ["tasks","trash"].forEach(v=>$(v).hidden=v!==e.target.dataset.v);
+    $("b1").className=e.target.id=="b1"?"on":"";$("b2").className=e.target.id=="b2"?"on":"";
+    return;
+  }
+  if(!a||!li)return;
+  const id=+li.dataset.id,mv=(from,to)=>{const i=from.findIndex(x=>x.id===id);to.push(from.splice(i,1)[0])};
+  if(a=="del")mv(d.t,d.b);
+  else if(a=="restore")mv(d.b,d.t);
+  else if(a=="remove")d.b=d.b.filter(x=>x.id!==id);
+  else if(a=="edit"){ed=id;render();return}
+  else if(a=="cancel"){ed=null;render();return}
+  else if(a=="save"){const v=li.firstChild.value.trim();if(v)d.t.find(x=>x.id===id).text=v;ed=null}
+  save();
+});
+render();
+</script>
 </body>
 </html>
