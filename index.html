@@ -1,22 +1,131 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>voila-Bin</title>
-    <link rel="shortcut icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlC6aC8WGiVeHFeMifR8J2-HTLOEjmQZlkTOcsa--jgg&s=10" type="image/x-icon">
-</head>
-<body>
-    <nav>
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlC6aC8WGiVeHFeMifR8J2-HTLOEjmQZlkTOcsa--jgg&s=10" width="20" alt="">
-        <span>Voila-bin</span>
-    </nav>
-    <hr>
-    <main>
-        <center style=" padding: 50px; font-size: xx-large;">
-            <code style="color:red">Clear</code> - 
-            <code style="color:blue">Recover</code> -
-            <code style="color:green">Restore</code>
-        </center>
-    </main>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voila_Bin</title>
+<style>
+:root{--a:#c6f432;--bg:#0b0b0f;--c:#16161d;--m:#8b8b99}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:#f2f2f5;padding-bottom:70px}
+nav.top{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:#0b0b0fdd;backdrop-filter:blur(8px);border-bottom:1px solid #222}
+.logo{font-weight:800;font-size:20px}.logo b{color:var(--a)}
+nav.top div{display:flex;gap:6px}
+nav.top a{color:var(--m);text-decoration:none;padding:6px 14px;border-radius:99px;transition:.25s}
+nav.top a:hover,nav.top a.on{color:#000;background:var(--a)}
+.pg{max-width:900px;margin:0 auto;padding:56px 5vw;animation:pg .5s ease}
+.pg[hidden]{display:none}
+@keyframes pg{from{opacity:0;transform:translateY(24px)}}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.1;letter-spacing:-2px;margin-bottom:16px}
+h1 em,h2 em{color:var(--a);font-style:normal}
+h2{font-size:30px;margin:40px 0 16px}
+p{color:var(--m)}
+.rv{opacity:0;transform:translateY(30px);transition:.7s}.rv.in{opacity:1;transform:none}
+.btn{display:inline-block;margin-top:22px;padding:12px 24px;border:0;border-radius:99px;background:var(--a);color:#000;font:600 16px inherit;text-decoration:none;cursor:pointer;transition:.25s}
+.btn:hover{transform:scale(1.07) rotate(-1deg)}
+.tick{overflow:hidden;white-space:nowrap;border-block:1px solid #222;padding:12px 0;margin:36px 0;color:var(--a)}
+.tick span{display:inline-block;animation:t 18s linear infinite}
+@keyframes t{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:var(--c);padding:20px;border-radius:14px;border:1px solid #222;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--a)}
+.card b{font-size:34px;color:var(--a);display:block}
+form.c{display:grid;gap:12px;margin-top:20px}
+input,textarea{padding:12px;border-radius:10px;border:1px solid #333;background:var(--c);color:#fff;font:inherit;width:100%;transition:.25s}
+input:focus,textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px #c6f43233}
+#tf{display:flex;gap:8px;margin:20px 0}
+ul{list-style:none}
+li{display:flex;align-items:center;gap:8px;background:var(--c);padding:10px 14px;margin-bottom:8px;border-radius:12px;animation:in .35s ease;transition:.3s}
+li.out{opacity:0;transform:translateX(60px) scale(.9)}
+@keyframes in{from{opacity:0;transform:translateX(-30px)}}
+li span{flex:1;word-break:break-word}
+li button{background:none;border:0;font-size:18px;cursor:pointer;transition:.2s}
+li button:hover{transform:scale(1.4) rotate(10deg)}
+li input{padding:6px}
+.empty{text-align:center;padding:24px}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:none;background:#111118;border-top:1px solid #222}
+#task:not([hidden])~.tabs{display:flex}
+.tabs button{flex:1;padding:16px;border:0;background:none;color:var(--m);font:inherit;cursor:pointer;border-top:3px solid transparent;transition:.25s}
+.tabs button.on{color:var(--a);border-color:var(--a)}
+#cnt{display:inline-block;min-width:22px;background:var(--a);color:#000;border-radius:99px;font-size:13px}
+#cnt.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.6)}}
+</style></head><body>
+<nav class="top"><span class="logo">Voila<b>_Bin</b></span>
+<div><a href="#home">Home</a><a href="#about">About</a><a href="#task">Task</a><a href="#contact">Contact</a></div></nav>
+
+<section class="pg" id="home">
+<p class="rv">Task manager · Hyderabad, India</p>
+<h1 class="rv">Your tasks, <em>never lost</em> for good.</h1>
+<p class="rv">Add, edit and delete. Deleted tasks wait in the trash until you restore or remove them.</p>
+<a class="btn rv" href="#task">Open tasks →</a>
+<div class="tick"><span>Add ✦ Edit ✦ Delete ✦ Restore ✦ Remove ✦ No database ✦ Single file ✦ Add ✦ Edit ✦ Delete ✦ Restore ✦ Remove ✦ No database ✦ Single file ✦</span></div>
+<div class="grid">
+<div class="card rv"><b data-n="0" id="s1">0</b>Active tasks</div>
+<div class="card rv"><b data-n="0" id="s2">0</b>In trash</div>
+<div class="card rv"><b data-n="1">0</b>HTML file</div></div>
+</section>
+
+<section class="pg" id="about" hidden>
+<h1 class="rv">Three phases. <em>No surprises.</em></h1>
+<div class="grid">
+<div class="card rv"><b>01</b>Add<p>Capture a task in a second.</p></div>
+<div class="card rv"><b>02</b>Delete<p>Move it to the trash safely.</p></div>
+<div class="card rv"><b>03</b>Restore<p>Bring it back or remove it forever.</p></div></div>
+<h2 class="rv">Built <em>lean</em></h2>
+<p class="rv">Vanilla HTML, CSS and a little JavaScript. No frameworks, no database. Data stays in your browser.</p>
+</section>
+
+<section class="pg" id="task" hidden>
+<h1>My <em id="ttl">Tasks</em></h1>
+<form id="tf"><input id="ti" placeholder="Add a task…" maxlength="200" required autocomplete="off"><button class="btn" style="margin:0">Add</button></form>
+<ul id="tl"></ul><ul id="bl" hidden></ul>
+</section>
+
+<section class="pg" id="contact" hidden>
+<h1 class="rv">Build something <em>worth shipping.</em></h1>
+<p class="rv">founder@voilacode.com · Hitech City, Hyderabad — 500081</p>
+<form class="c rv" action="mailto:founder@voilacode.com" method="post" enctype="text/plain">
+<input name="name" placeholder="Name" required><input name="email" type="email" placeholder="Email" required>
+<textarea name="msg" rows="4" placeholder="Message" required></textarea><button class="btn">Send</button></form>
+</section>
+
+<div class="tabs"><button id="b1" class="on">📝 Tasks</button><button id="b2">🗑️ Trash <span id="cnt">0</span></button></div>
+
+<script>
+const $=i=>document.getElementById(i),Q=s=>document.querySelectorAll(s);
+let d=JSON.parse(localStorage.voila||'{"t":[],"b":[]}'),n=Date.now(),ed,tr=0;
+const save=()=>{localStorage.voila=JSON.stringify(d);draw()};
+const btn=(a,e)=>`<button data-a="${a}">${e}</button>`;
+function draw(){
+  for(const[el,a,m]of[[$("tl"),d.t,"No tasks yet."],[$("bl"),d.b,"Trash is empty."]]){
+    el.replaceChildren(...(a.length?a.map(x=>{
+      const li=document.createElement("li");li.dataset.id=x.id;
+      if(ed==x.id&&a==d.t){li.innerHTML='<input>'+btn("save","💾")+btn("cancel","✖️");li.firstChild.value=x.text}
+      else{li.innerHTML="<span></span>"+(a==d.t?btn("edit","✏️")+btn("del","🗑️"):btn("restore","♻️")+btn("remove","❌"));li.firstChild.textContent=x.text}
+      return li}):[Object.assign(document.createElement("p"),{className:"empty",textContent:m})]));
+  }
+  const c=$("cnt");c.textContent=d.b.length;c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");
+  $("s1").dataset.n=d.t.length;$("s2").dataset.n=d.b.length;
+}
+function show(t){tr=t;$("tl").hidden=t;$("bl").hidden=!t;$("b1").className=t?"":"on";$("b2").className=t?"on":"";$("ttl").textContent=t?"Trash":"Tasks";$("tf").hidden=t}
+function route(){
+  const p=location.hash.slice(1)||"home";
+  Q(".pg").forEach(s=>s.hidden=s.id!=p);
+  Q("nav.top a").forEach(a=>a.className=a.hash=="#"+p?"on":"");
+  scrollTo(0,0);Q(".rv:not(.in)").forEach(e=>io.observe(e));
+}
+const count=e=>{const to=+e.dataset.n,t0=performance.now();
+  (function f(t){const k=Math.min((t-t0)/900,1);e.textContent=Math.round(to*k);k<1&&requestAnimationFrame(f)})(t0)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);const b=e.target.querySelector("[data-n]");b&&count(b)}}));
+$("tf").onsubmit=e=>{e.preventDefault();const v=$("ti").value.trim();if(v){d.t.push({id:n++,text:v});$("ti").value="";save()}};
+$("b1").onclick=()=>show(0);$("b2").onclick=()=>show(1);
+$("tl").onclick=$("bl").onclick=e=>{
+  const a=e.target.dataset.a,li=e.target.closest("li");if(!a)return;
+  const id=+li.dataset.id,mv=(f,t)=>t.push(f.splice(f.findIndex(x=>x.id==id),1)[0]);
+  if(a=="edit"){ed=id;return draw()}
+  if(a=="cancel"){ed=0;return draw()}
+  if(a=="save"){const v=li.firstChild.value.trim();v&&(d.t.find(x=>x.id==id).text=v);ed=0;return save()}
+  li.classList.add("out");
+  setTimeout(()=>{a=="del"?mv(d.t,d.b):a=="restore"?mv(d.b,d.t):d.b=d.b.filter(x=>x.id!=id);save()},300);
+};
+addEventListener("hashchange",route);draw();route();
+</script></body></html>
